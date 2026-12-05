@@ -36,6 +36,14 @@ class Polygon {
 		*/
 		this.plane = new Plane();
 
+		/**
+		* The traversal cost of this polygon. It is used by {@link NavMesh} when
+		* computing the cost of navigation edges.
+		* @type {Number}
+		* @default 1
+		*/
+		this.cost = 1;
+
 	}
 
 	/**

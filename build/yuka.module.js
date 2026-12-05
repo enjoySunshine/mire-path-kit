@@ -15307,6 +15307,14 @@ class Polygon {
 		*/
 		this.plane = new Plane();
 
+		/**
+		* The traversal cost of this polygon. It is used by {@link NavMesh} when
+		* computing the cost of navigation edges.
+		* @type {Number}
+		* @default 1
+		*/
+		this.cost = 1;
+
 	}
 
 	/**
@@ -18793,6 +18801,7 @@ class NavMesh {
 
 			const indices = regionNeighbourhood[ i ];
 			const from = i;
+			const fromRegion = regions[ from ];
 
 			for ( let j = 0, jl = indices.length; j < jl; j ++ ) {
 
@@ -18804,8 +18813,13 @@ class NavMesh {
 
 						const nodeFrom = graph.getNode( from );
 						const nodeTo = graph.getNode( to );
+						const toRegion = regions[ to ];
 
-						const cost = nodeFrom.position.distanceTo( nodeTo.position );
+						// the traversal cost of both adjacent regions is distributed evenly
+
+						const regionCost = ( fromRegion.cost + toRegion.cost ) / 2;
+
+						const cost = nodeFrom.position.distanceTo( nodeTo.position ) * regionCost;
 
 						graph.addEdge( new NavEdge( from, to, cost ) );
 
